@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Dojo – begehbares 3D-Modell</title>
-<meta name="claude:search" content="Begehbares, barrierefrei geplantes 3D-Modell eines Dojos in einer umgebauten Lagerhalle von 20 mal 20 Metern mit Fluchtwegen. Man läuft in der Ich-Perspektive mit Maus und Tastatur oder Touch-Joystick durch Lobby mit Wartebereich, den Mattenraum Osaka und den Schlagraum Tora, die sich per Trennwand zu einer großen Halle verbinden lassen, den Mehrzweckraum Kaze sowie Umkleiden mit Duschen, oder dreht das Gebäude in einer Übersicht aus der Vogelperspektive. Warmes Abendlicht, Holz, Terrazzo, Milchglas und beleuchtete Schilder.">
+<meta name="claude:search" content="Begehbares, barrierefrei geplantes 3D-Modell eines Dojos in einer umgebauten Lagerhalle von 20 mal 20 Metern mit Notausgängen. Man läuft in der Ich-Perspektive mit Maus und Tastatur oder Touch-Joystick durch Lobby mit Wartebereich, den Mattenraum Osaka und den Schlagraum Tora, die sich per Trennwand zu einer großen Halle verbinden lassen, den Mehrzweckraum Kaze mit hellem Holzboden und Spiegelwand sowie Umkleiden mit Duschen, oder dreht das Gebäude in einer Übersicht aus der Vogelperspektive. Warmes Abendlicht, Holz, Terrazzo, Milchglas und beleuchtete Schilder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -85,10 +85,10 @@ $('load').textContent='Baue das Dojo …';
 
 /* ---------- Raumdaten (IDs stabil, damit später ein Buchungssystem andocken kann) ---------- */
 const ROOMS=[
- {id:'genkan',n:'Genkan',k:'玄関',d:'Lobby · Wartebereich · Empfang',r:[-2.5,-1,2.5,10],c:'#b8894f',sp:[0,9.3,0],bookable:false,area:55,cap:'ca. 20 Sitzplätze'},
+ {id:'genkan',n:'Genkan',k:'玄関',d:'Lobby · Wartebereich · Empfang',r:[-2.5,-1,1.5,10],c:'#b8894f',sp:[0,9.3,0],bookable:false,area:49,cap:'ca. 12 Sitzplätze + Wartezone'},
  {id:'osaka',n:'Osaka',k:'大阪',d:'Judo · Jiu-Jitsu · Aikido · Matte',r:[-10,-10,0,-1],c:'#a8402f',sp:[-1.4,-1.6,0],bookable:true,area:90,cap:'bis 14 Pers.'},
  {id:'tora',n:'Tora',k:'虎',d:'Boxen · Karate · Kickboxen · mit Osaka verbindbar',r:[0,-10,10,-1],c:'#c27a2c',sp:[1.4,-1.6,0],bookable:true,area:90,cap:'bis 20 Pers.'},
- {id:'kaze',n:'Kaze',k:'風',d:'Mehrzweck: Yoga · Fitness · Kurse',r:[2.5,-1,10,5],c:'#3f7c86',sp:[3.0,1.2,-Math.PI/2],bookable:true,area:45,cap:'bis 13 Pers.'},
+ {id:'kaze',n:'Kaze',k:'風',d:'Mehrzweck: Yoga · Fitness · Kurse · Holzboden',r:[1.5,-1,10,5],c:'#3f7c86',sp:[2.1,1.2,-Math.PI/2],bookable:true,area:51,cap:'bis 15 Pers.'},
  {id:'damen',n:'Damen',k:'女',d:'48 PIN-Spinde · 6 Duschen · 2 WC',r:[-10,5,-2.5,10],c:'#9a6a7c',sp:[-3.4,8.3,Math.PI/2],bookable:false,area:37.5},
  {id:'herren',n:'Herren',k:'男',d:'48 PIN-Spinde · 6 Duschen · 2 WC · 2 Urinale',r:[2.5,5,10,10],c:'#5f6f8c',sp:[3.4,8.3,-Math.PI/2],bookable:false,area:37.5},
  {id:'bad',n:'WC + Dusche',k:'♿',d:'barrierefrei · unisex',r:[-5,2.4,-2.5,5],c:'#2f5f8f',sp:[-3.1,3.6,Math.PI/2],bookable:false,area:6.5,small:true},
@@ -127,7 +127,7 @@ function tx(c,rx=1,ry=1,color=true){const t=new THREE.CanvasTexture(c);if(color)
 const woodC=(base,rows=6,v=.07)=>cv(1024,1024,(g,w,h)=>{const ph=h/rows;for(let i=0;i<rows;i++){let x=-rnd()*w*.5;while(x<w){const len=w*(.28+rnd()*.45);g.fillStyle=sh(base,(rnd()-.5)*v);g.fillRect(x,i*ph,len,ph);g.globalAlpha=.09;for(let k=0;k<18;k++){g.strokeStyle=rnd()<.6?'#000':'#fff';g.lineWidth=.6+rnd()*1.6;const y=i*ph+rnd()*ph;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+len*.3,y+(rnd()-.5)*10,x+len*.7,y+(rnd()-.5)*10,x+len,y+(rnd()-.5)*8);g.stroke()}if(rnd()<.25){g.globalAlpha=.18;g.fillStyle='#2a160a';g.beginPath();g.ellipse(x+len*rnd(),i*ph+ph/2,9,4,0,0,7);g.fill()}g.globalAlpha=1;g.fillStyle='rgba(0,0,0,.45)';g.fillRect(x,i*ph,2,ph);x+=len}g.fillStyle='rgba(0,0,0,.5)';g.fillRect(0,i*ph,w,2)}});
 const noiseC=(base,a=.06,n=9000,s=256)=>cv(s,s,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){g.fillStyle=rnd()<.5?`rgba(0,0,0,${a*rnd()})`:`rgba(255,255,255,${a*rnd()})`;g.fillRect(rnd()*w,rnd()*h,1+rnd()*2.5,1+rnd()*2.5)}});
 const C={
- oak:woodC('#a3774c'),smoke:woodC('#4b3527',6,.09),hinoki:woodC('#cfa979',8,.05),walnut:woodC('#5a3d29',10,.08),
+ oak:woodC('#a3774c'),maple:woodC('#dcc195',8,.05),smoke:woodC('#4b3527',6,.09),hinoki:woodC('#cfa979',8,.05),walnut:woodC('#5a3d29',10,.08),
  tatami:cv(256,512,(g,w,h)=>{g.fillStyle='#bdb47a';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=3){g.fillStyle=rnd()<.5?`rgba(70,62,20,${.08+rnd()*.12})`:`rgba(255,248,200,${.06+rnd()*.1})`;g.fillRect(0,y,w,1.6)}g.fillStyle='#22301f';g.fillRect(0,0,16,h);g.fillRect(w-16,0,16,h);g.fillStyle='rgba(200,180,120,.35)';g.fillRect(4,0,2,h);g.fillRect(w-6,0,2,h);g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,w,2);g.fillRect(0,h-2,w,2)}),
  tile:cv(512,512,(g,w,h)=>{g.fillStyle='#1d1e20';g.fillRect(0,0,w,h);for(let i=0;i<4;i++)for(let j=0;j<2;j++){g.fillStyle=sh('#46484b',(rnd()-.5)*.04);g.fillRect(i*128+2,j*256+2,124,252);for(let k=0;k<200;k++){g.fillStyle=`rgba(255,255,255,${.04*rnd()})`;g.fillRect(i*128+2+rnd()*124,j*256+2+rnd()*252,2,2)}}}),
  wtile:cv(512,512,(g,w,h)=>{g.fillStyle='#b9b2a6';g.fillRect(0,0,w,h);for(let i=0;i<2;i++)for(let j=0;j<4;j++){g.fillStyle=sh('#ddd6ca',(rnd()-.5)*.03);g.fillRect(i*256+2,j*128+2,252,124)}}),
@@ -234,20 +234,20 @@ function dwall(x1,z1,x2,z2,o){wall(x1,z1,x2,z2,o);const ax=z1===z2;for(const[g1,
 
 C.terr=cv(512,512,(g,w,h)=>{g.fillStyle='#cdc6ba';g.fillRect(0,0,w,h);const cs=['#8f8678','#efe9df','#6f675c','#b39d82','#a7a39b'];for(let i=0;i<5200;i++){g.fillStyle=cs[i%5];g.globalAlpha=.55;const r=1+rnd()*3.2;g.beginPath();g.ellipse(rnd()*w,rnd()*h,r,r*(.5+rnd()*.5),rnd()*3,0,7);g.fill()}g.globalAlpha=1;g.fillStyle='rgba(60,55,48,.55)';g.fillRect(0,0,w,2);g.fillRect(0,0,2,h)});
 /* ---------- Innenwände ---------- */
-dwall(-2.5,-1,2.5,-1,{gaps:[[-2,-.8],[.8,2]],side:1,dir:-1});
-dwall(-10,-1,-2.5,-1,{gaps:[[-8.1,-6.9]],side:1,dir:1});wall(2.5,-1,10,-1);dwall(-10,.5,-8,.5,{gaps:[[-9.6,-8.6]],side:-1,dir:1});wall(-5,.5,-2.5,.5);wall(-8,.5,-8,5);
-dwall(-2.5,.5,-2.5,10,{gaps:[[.9,2.0],[3,4.2],[5.4,6.6]],side:1,dir:-1});dwall(2.5,-1,2.5,10,{gaps:[[.6,1.8],[5.4,6.6]],side:-1,dir:-1});
-wall(-10,5,-2.5,5);wall(2.5,5,10,5);wall(-5,2.4,-2.5,2.4);wall(-5,.5,-5,5);
+dwall(-2.5,-1,1.5,-1,{gaps:[[-2,-.8],[.2,1.4]],side:1,dir:-1});
+dwall(-10,-1,-2.5,-1,{gaps:[[-8.1,-6.9]],side:1,dir:1});wall(1.5,-1,10,-1);dwall(-10,.5,-8,.5,{gaps:[[-9.6,-8.6]],side:-1,dir:1});wall(-5,.5,-2.5,.5);wall(-8,.5,-8,5);
+dwall(-2.5,.5,-2.5,10,{gaps:[[.9,2.0],[3,4.2],[5.4,6.6]],side:1,dir:-1});dwall(1.5,-1,1.5,5,{gaps:[[.6,1.8]],side:-1,dir:-1});dwall(2.5,5,2.5,10,{gaps:[[5.4,6.6]],side:-1,dir:-1});
+wall(-10,5,-2.5,5);wall(1.5,5,10,5);wall(-5,2.4,-2.5,2.4);wall(-5,.5,-5,5);
 floor(-10,-1,-2.5,.5,null,[1,1],{mat:std({map:tx(C.terr,7.5/1.2,1.5/1.2),roughness:.38})});linear(-6.2,-.25,7,3.5,true,M.led);B(.2,.03,1.3,M.steel,-2.5,4.2,-.25,{cast:false});
 
 /* ---------- Genkan: kompakte Lobby, robust, barrierefrei ---------- */
-floor(-2.5,-1,2.5,10,null,[1,1],{mat:std({map:tx(C.terr,5/1.2,11/1.2),roughness:.38})});
+floor(-2.5,-1,1.5,5,null,[1,1],{mat:std({map:tx(C.terr,4/1.2,6/1.2),roughness:.38})});floor(-2.5,5,2.5,10,null,[1,1],{mat:std({map:tx(C.terr,5/1.2,5/1.2),roughness:.38})});
 B(2.4,.012,1.3,std({color:'#24211e',roughness:1}),0,.012,9.3,{cast:false});
 // Taktiles Bodenleitsystem (kontrastreiche Rillenplatten) vom Eingang zu Display und Türen
 M.tact=std({color:'#3a3633',roughness:.6});
-B(.3,.012,9.4,M.tact,0,.012,4.6,{cast:false});for(let z=0;z<9.4;z+=.3)B(.3,.006,.03,M.steel,0,.02,z+.05,{cast:false});
-B(4.4,.012,.3,M.tact,0,.012,-.25,{cast:false});
-for(const[z,s]of[[2,-1],[6,-1],[1.2,1],[3.6,1],[6,1]])B(1.0,.012,.3,M.tact,s*.95+(s>0?.05:0),.012,z,{cast:false});
+B(.3,.012,9.4,M.tact,.75,.012,4.6,{cast:false});for(let z=0;z<9.4;z+=.3)B(.3,.006,.03,M.steel,.75,.02,z+.05,{cast:false});
+B(3.9,.012,.3,M.tact,-.5,.012,-.25,{cast:false});
+for(const[z,x1,x2]of[[1.45,-2.5,.6],[3.6,-2.5,.6],[6,-2.5,.6],[1.2,.9,1.5],[6,.9,2.5]])B(x2-x1,.012,.3,M.tact,(x1+x2)/2,.012,z,{cast:false});
 // Sichtschutz Fassade: Milchglas bis 2,1 m
 M.frost=std({color:'#dfe6e8',roughness:.85,transparent:true,opacity:.86,emissive:'#3a3f44',emissiveIntensity:.25});
 for(const[a,b]of[[-2.5,-1.33],[1.33,2.5]])B(b-a,2.05,.02,M.frost,(a+b)/2,1.08,9.94,{cast:false});
@@ -258,11 +258,11 @@ function bench(cx,cz,len,depth,alongX,back){const w=alongX?len:depth,d=alongX?de
  B(alongX?len-.06:depth-.1,.36,alongX?depth-.1:len-.06,M.plinth,cx,.18,cz);B(w,.06,d,M.oakP,cx,.42,cz);
  if(back){const bx=alongX?cx:cx+back*(depth/2-.05),bz=alongX?cz+back*(depth/2-.05):cz;B(alongX?len:.08,.5,alongX?.08:len,M.oakP,bx,.78,bz)}
  col(cx-w/2,cz-d/2,cx+w/2,cz+d/2)}
-bench(2.2,8.3,3.0,.56,false,1);
+
 bench(-6.2,.17,4.5,.44,true,-1);
 // Mittelinsel: doppelseitige Bank mit Pflanztrog, Rollstuhlplätze frei an den Enden
-{B(.7,.36,2.8,M.plinth,0,.18,4.6);for(const s of[-1,1])B(.42,.06,2.8,M.oakP,s*.24,.42,4.6);B(.08,.95,2.8,M.oakP,0,.48,4.6);col(-.5,3.2,.5,6.0);
- B(.7,.55,.7,M.plinth,0,.275,2.75,{col:true});for(let i=0;i<8;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.22+rnd()*.1,0),i%2?M.leaf:M.leaf2);m.position.set((rnd()-.5)*.5,.62+rnd()*.2,2.75+(rnd()-.5)*.5);m.scale.y=.7;m.rotation.set(rnd(),rnd(),rnd());m.castShadow=true;S.add(m)}}
+{B(.7,.36,2.8,M.plinth,-.6,.18,4.6);for(const s of[-1,1])B(.42,.06,2.8,M.oakP,-.6+s*.24,.42,4.6);B(.08,.95,2.8,M.oakP,-.6,.48,4.6);col(-1.1,3.2,-.1,6.0);
+ B(.7,.55,.7,M.plinth,-.6,.275,2.75,{col:true});for(let i=0;i<8;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.22+rnd()*.1,0),i%2?M.leaf:M.leaf2);m.position.set((rnd()-.5)*.5,.62+rnd()*.2,2.75+(rnd()-.5)*.5);m.scale.y=.7;m.rotation.set(rnd(),rnd(),rnd());m.castShadow=true;S.add(m)}}
 // Empfangstheke mit abgesenktem, unterfahrbarem Teil (80 cm)
 {B(.5,1.05,1.4,M.plinth,-1.6,.525,8.6,{col:true});B(.66,.05,1.5,M.stone,-1.58,1.075,8.6);
  B(.5,.05,.9,M.stone,-1.6,.8,7.45);B(.06,.78,.06,M.steel,-1.4,.39,7.05);col(-1.85,7.0,-1.35,9.3);
@@ -275,9 +275,9 @@ put(plate(2.2,.66,(g,w,h)=>{g.fillStyle='#120f0c';g.fillRect(0,0,w,h);g.textBase
 // Wasserspender (Edelstahl, wandhängend, unterfahrbar)
 B(.4,.9,.3,M.chrome,-9.8,1.1,-.25,{col:true});B(.3,.03,.22,M.steel,-9.7,.85,-.25);
 // Belegungs-Display über den Türen, hinter Schutzglas
-B(3.3,1.36,.1,M.black,0,3.3,-.87);
-const disp=plate(3.0,1.22,drawPlan,{ppm:640,emi:1,rough:.25});put(disp,0,3.3,-.815);
-B(3.24,1.3,.015,M.glass,0,3.3,-.79,{cast:false});
+B(3.3,1.36,.1,M.black,-.45,3.3,-.87);
+const disp=plate(3.0,1.22,drawPlan,{ppm:640,emi:1,rough:.25});put(disp,-.45,3.3,-.815);
+B(3.24,1.3,.015,M.glass,-.45,3.3,-.79,{cast:false});
 function drawPlan(g,w,h){
  const now=new Date(),mins=now.getHours()*60+now.getMinutes(),tm=s=>+s.slice(0,2)*60+ +s.slice(3);
  g.fillStyle='#0d0f12';g.fillRect(0,0,w,h);const u=w/100;
@@ -310,7 +310,7 @@ function vend(x,z,ry,kind){const g=new THREE.Group();g.position.set(x,0,z);g.rot
  const hd=plate(.96,.22,(c,w,h)=>{c.fillStyle=kind==='d'?'#0d6c8a':'#a0471f';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font=`700 ${h*.5}px "Zen Kaku Gothic New",sans-serif`;c.textBaseline='middle';c.fillText(kind==='d'?'Getränke':'Snacks',h*.3,h*.55);c.textAlign='right';c.font=`900 ${h*.48}px "Noto Serif JP",serif`;c.fillText(kind==='d'?'飲':'食',w-h*.3,h*.55)},{emi:1.2});put(hd,0,1.82,.405,0,g);
  B(.22,.5,.04,M.black,.36,1.2,.41,{p:g});B(.16,.12,.01,std({color:'#000',emissive:'#5bd1ff',emissiveIntensity:1.5}),.36,1.36,.432,{p:g,cast:false});B(.66,.22,.05,M.black,-.12,.3,.41,{p:g});
  const ca=Math.abs(Math.sin(ry))>.5;col(x-(ca?.45:.55),z-(ca?.55:.45),x+(ca?.45:.55),z+(ca?.55:.45))}
-vend(2.03,3.0,-Math.PI/2,'d');vend(2.03,4.05,-Math.PI/2,'s');
+vend(2.03,7.6,-Math.PI/2,'d');vend(2.03,8.65,-Math.PI/2,'s');
 
 /* ---------- Osaka: Mattenraum Judo / Jiu-Jitsu ---------- */
 floor(-10,-10,0,-1,C.smoke,[3,3],{roughness:.5});
@@ -375,21 +375,21 @@ const smoke=(x,y,z)=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,
 
 }
 
-/* ---------- Kaze: neutraler Mehrzweckraum mit Gummiboden ---------- */
+/* ---------- Kaze: neutraler Mehrzweckraum, heller Holzboden, Spiegelwand ---------- */
 C.rubT=cv(256,256,(g,w,h)=>{g.drawImage(C.rubber,0,0);g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,w,2);g.fillRect(0,0,2,h)});
-floor(2.5,-1,10,5,null,[1,1],{mat:std({map:tx(C.rubT,7.5,6),roughness:.9})});
+floor(1.5,-1,10,5,C.maple,[2.6,2.6],{roughness:.38});
 let mirror,mirrorFallback;
-{mirror=new Reflector(new THREE.PlaneGeometry(4.2,2.3),{textureWidth:Math.round(innerWidth*PR*.6),textureHeight:Math.round(innerHeight*PR*.6),color:0x9aa2a4,clipBias:.003});put(mirror,9.815,1.38,.85,-Math.PI/2);mirror.visible=false;
- mirrorFallback=put(new THREE.Mesh(new THREE.PlaneGeometry(4.2,2.3),std({color:'#b9c1c4',metalness:1,roughness:.05,envMapIntensity:4})),9.82,1.38,.85,-Math.PI/2);
- B(.02,2.42,4.32,M.steel,9.845,1.38,.85,{cast:false});
+{mirror=new Reflector(new THREE.PlaneGeometry(7.6,2.2),{textureWidth:Math.round(innerWidth*PR*.6),textureHeight:Math.round(innerHeight*PR*.6),color:0x9aa2a4,clipBias:.003});put(mirror,5.8,1.3,-.87,0);mirror.visible=false;
+ mirrorFallback=put(new THREE.Mesh(new THREE.PlaneGeometry(7.6,2.2),std({color:'#b9c1c4',metalness:1,roughness:.05,envMapIntensity:4})),5.8,1.3,-.875,0);
+ B(7.72,2.32,.02,M.steel,5.8,1.3,-.89,{cast:false});B(7.6,.04,.06,M.steel,5.8,.17,-.86,{cast:false});
  for(let i=0;i<9;i++)B(.6,2.4,.58,std({color:'#e7dccb',roughness:.55}),3.8+i*.6,1.2,4.63,{cast:false});col(3.5,4.34,9.0,4.95);
  for(let i=0;i<8;i++)B(.005,2.3,.012,M.black,4.1+i*.6,1.2,4.34,{cast:false});
  B(.3,.9,.9,M.steel,5.2,.45,1.9,{col:true});for(let k=0;k<5;k++)Cy(.07,.07,.62,std({color:['#7d8c5a','#b8894f','#3f7c86','#9a6a7c','#5f6f8c'][k],roughness:.9}),5.2,.95,1.55+k*.17,{rz:Math.PI/2,seg:16});
- for(let i=0;i<4;i++)B(1.1,1.4,.05,std({color:['#5f6f73','#8b8f86','#6f7d80','#a39a8a'][i],roughness:1}),3.6+i*1.45,2.0,-.9);
+ for(let i=0;i<3;i++)B(.05,1.4,1.1,std({color:['#5f6f73','#8b8f86','#a39a8a'][i],roughness:1}),9.82,2.0,-.3+i*1.25);
  for(const z of[-.6,4.4])B(.25,.4,.25,M.black,9.7,3.2,z);
- put(plate(2.4,.76,(g,w,h)=>{g.fillStyle='#120f0c';g.fillRect(0,0,w,h);g.textBaseline='middle';g.fillStyle='#62b0bb';g.font=`900 ${h*.66}px "Noto Serif JP",serif`;g.fillText('風',h*.2,h*.54);const x=h*.2+g.measureText('風').width+h*.3;g.fillStyle='#f4ede1';g.font=`700 ${h*.4}px "Zen Kaku Gothic New",sans-serif`;g.fillText('KAZE',x,h*.42);g.fillStyle='#bfae90';g.font=`500 ${h*.13}px "Zen Kaku Gothic New",sans-serif`;g.fillText('Yoga · Fitness · Kurse · Gummiboden',x,h*.75)},{emi:.75}),6.4,3.15,-.9,0);
+ put(plate(2.4,.76,(g,w,h)=>{g.fillStyle='#120f0c';g.fillRect(0,0,w,h);g.textBaseline='middle';g.fillStyle='#62b0bb';g.font=`900 ${h*.66}px "Noto Serif JP",serif`;g.fillText('風',h*.2,h*.54);const x=h*.2+g.measureText('風').width+h*.3;g.fillStyle='#f4ede1';g.font=`700 ${h*.4}px "Zen Kaku Gothic New",sans-serif`;g.fillText('KAZE',x,h*.42);g.fillStyle='#bfae90';g.font=`500 ${h*.13}px "Zen Kaku Gothic New",sans-serif`;g.fillText('Yoga · Fitness · Kurse · Holzboden · Spiegel',x,h*.75)},{emi:.75}),6.4,3.15,-.9,0);
  for(const x of[4.6,7.0,9.0])linear(x,2,5.4,3.75,false,M.ledC);
- extinguisher(2.6,-.6,Math.PI/2);smoke(6.3,6.4,1.6);
+ extinguisher(1.6,-.6,Math.PI/2);smoke(6.3,6.4,1.6);emergencyExit(false,9.84,3.6,-1);
 }
 shadowSpot(6.2,6.2,2,6.2,2,110,.9,'#f6eee2');pt(8.4,3.2,1.6,9,'#f4ece0',10);
 
@@ -408,13 +408,13 @@ shadowSpot(6.2,6.2,2,6.2,2,110,.9,'#f6eee2');pt(8.4,3.2,1.6,9,'#f4ece0',10);
 /* ---------- Türschilder ---------- */
 put(doorSign('大阪','Osaka','Judo · Jiu-Jitsu · Matte'),-1.4,2.6,-.81,0);
 put(doorSign('大阪','Osaka','Zugang West'),-7.5,2.75,-.81,0);
-put(doorSign('虎','Tora','Boxen · Karate · Kickboxen'),1.4,2.6,-.81,0);
+put(doorSign('虎','Tora','Boxen · Karate · Kickboxen'),.8,2.6,-.81,0);
 put(doorSign('倉','Lager','Technik · Material'),-9.1,2.75,.41,Math.PI);
 put(doorSign('救','Erste Hilfe','Sanitätsraum'),-2.41,2.85,1.45,Math.PI/2);
-put(doorSign('風','Kaze','Mehrzweckraum'),2.41,2.85,1.2,-Math.PI/2);
+put(doorSign('風','Kaze','Mehrzweckraum'),1.41,2.85,1.2,-Math.PI/2);
 put(doorSign('♿','WC · Dusche','barrierefrei'),-2.41,2.85,3.6,Math.PI/2);
-// Notausgänge: nur Osaka und Tora (große Räume, zweiter Rettungsweg ins Freie); alle anderen Räume über Lobby/Haupteingang
-emergencyExit(true,-9.84,-2.5,1);emergencyExit(true,-9.84,9.2,1);
+// Notausgänge: jeder Trainingsraum (Osaka, Tora, Kaze) und das Lager haben einen eigenen Ausgang ins Freie
+emergencyExit(true,-9.84,-2.5,1);emergencyExit(true,-9.84,9.2,1);emergencyExit(false,-9.84,4.2,1);
 for(const[x,z]of[[-1.2,-1.4],[-9.3,-1.5],[1.1,-1.6],[-2.3,.0]])extinguisher(x,z,x<-2?0:Math.PI/2);
 extinguisher(-2.42,9.0,Math.PI/2);
 for(const[x,z]of[[-7.5,-5.5],[-2.5,-5.5],[3,-5.5],[7.5,-5.5],[0,4.5],[-6.2,-.25],[-7.5,2.7]])smoke(x,6.42,z);
@@ -545,7 +545,7 @@ function frame(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
   if(mode==='intro'){P.yaw=Math.sin(t*.08)*.35}
   setRoomHud(roomAt(P.x,P.z));if((mapT+=dt)>.1&&mapOn){mapT=0;drawMap()}
  }else orbit.update();
- {const m=mode==='walk'&&P.x>2.6&&P.z>-1&&P.z<5;mirror.visible=m;mirrorFallback.visible=!m}
+ {const m=mode==='walk'&&P.x>1.6&&P.z>-1&&P.z<5;mirror.visible=m;mirrorFallback.visible=!m}
  for(const d of doors){const near=mode==='walk'&&Math.hypot(P.x-d.cx,P.z-d.cz)<2.1;d.o+=((near?1:0)-d.o)*Math.min(1,dt*5);d.g.position[d.ax?'x':'z']=d.base+d.dir*d.o*d.w*.96}
  {const p=window.__part,tgt=divided?1:.015;p.scale.y+=(tgt-p.scale.y)*Math.min(1,dt*2.2)}
  comp.render();requestAnimationFrame(frame)}
