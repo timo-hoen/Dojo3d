@@ -85,7 +85,7 @@ $('load').textContent='Baue das Dojo …';
 
 /* ---------- Raumdaten (IDs stabil, damit später ein Buchungssystem andocken kann) ---------- */
 const ROOMS=[
- {id:'genkan',n:'Genkan',k:'玄関',d:'Lobby · Wartebereich · Empfang',r:[-2.5,-1,1.5,10],c:'#b8894f',sp:[0,9.3,0],bookable:false,area:49,cap:'ca. 12 Sitzplätze + Wartezone'},
+ {id:'genkan',n:'Genkan',k:'玄関',d:'Lobby · Wartebereich · Automaten',r:[-2.5,-1,1.5,10],c:'#b8894f',sp:[0,9.3,0],bookable:false,area:49,cap:'ca. 12 Sitzplätze + Wartezone'},
  {id:'osaka',n:'Osaka',k:'大阪',d:'Judo · Jiu-Jitsu · Aikido · Matte',r:[-10,-10,0,-1],c:'#a8402f',sp:[-1.4,-1.6,0],bookable:true,area:90,cap:'bis 14 Pers.'},
  {id:'tora',n:'Tora',k:'虎',d:'Boxen · Karate · Kickboxen · mit Osaka verbindbar',r:[0,-10,10,-1],c:'#c27a2c',sp:[1.4,-1.6,0],bookable:true,area:90,cap:'bis 20 Pers.'},
  {id:'kaze',n:'Kaze',k:'風',d:'Mehrzweck: Yoga · Fitness · Kurse · Holzboden',r:[1.5,-1,10,5],c:'#3f7c86',sp:[2.1,1.2,-Math.PI/2],bookable:true,area:51,cap:'bis 15 Pers.'},
@@ -259,18 +259,12 @@ function bench(cx,cz,len,depth,alongX,back){const w=alongX?len:depth,d=alongX?de
  if(back){const bx=alongX?cx:cx+back*(depth/2-.05),bz=alongX?cz+back*(depth/2-.05):cz;B(alongX?len:.08,.5,alongX?.08:len,M.oakP,bx,.78,bz)}
  col(cx-w/2,cz-d/2,cx+w/2,cz+d/2)}
 
-bench(-6.2,.17,4.5,.44,true,-1);
 // Mittelinsel: doppelseitige Bank mit Pflanztrog, Rollstuhlplätze frei an den Enden
 {B(.7,.36,2.8,M.plinth,-.6,.18,4.6);for(const s of[-1,1])B(.42,.06,2.8,M.oakP,-.6+s*.24,.42,4.6);B(.08,.95,2.8,M.oakP,-.6,.48,4.6);col(-1.1,3.2,-.1,6.0);
- B(.7,.55,.7,M.plinth,-.6,.275,2.75,{col:true});for(let i=0;i<8;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.22+rnd()*.1,0),i%2?M.leaf:M.leaf2);m.position.set((rnd()-.5)*.5,.62+rnd()*.2,2.75+(rnd()-.5)*.5);m.scale.y=.7;m.rotation.set(rnd(),rnd(),rnd());m.castShadow=true;S.add(m)}}
-// Empfangstheke mit abgesenktem, unterfahrbarem Teil (80 cm)
-{B(.5,1.05,1.4,M.plinth,-1.6,.525,8.6,{col:true});B(.66,.05,1.5,M.stone,-1.58,1.075,8.6);
- B(.5,.05,.9,M.stone,-1.6,.8,7.45);B(.06,.78,.06,M.steel,-1.4,.39,7.05);col(-1.85,7.0,-1.35,9.3);
- for(let i=0;i<11;i++)B(.04,.98,.05,M.oakP,-1.33,.5,7.95+i*.12,{cast:false});
- B(.02,.012,1.3,M.led,-1.31,.04,8.6,{cast:false});
- for(const z of[7.6,8.6]){const s=new THREE.Mesh(new THREE.SphereGeometry(.13,24,16),M.led);s.position.set(-1.6,3.1,z);S.add(s);cable(-1.6,z,3.23)}
- put(plate(.34,.34,(g,w,h)=>{g.fillStyle='#1f5fbf';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font=`700 ${h*.8}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('♿',w/2,h*.55)},{emi:.5,ppm:400}),-1.34,.55,7.45,Math.PI/2);
-}
+ B(.7,.55,.7,M.plinth,-.6,.275,2.75,{col:true});for(let i=0;i<8;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.22+rnd()*.1,0),i%2?M.leaf:M.leaf2);m.position.set(-.6+(rnd()-.5)*.5,.62+rnd()*.2,2.75+(rnd()-.5)*.5);m.scale.y=.7;m.rotation.set(rnd(),rnd(),rnd());m.castShadow=true;S.add(m)}}
+// Wandbank statt Theke (Massivholz auf Betonsockel, Rückenlehne an der Wand)
+bench(-2.2,8.35,2.5,.56,false,-1);
+for(const z of[7.6,8.8]){const s=new THREE.Mesh(new THREE.SphereGeometry(.13,24,16),M.led);s.position.set(-1.6,3.1,z);S.add(s);cable(-1.6,z,3.23)}
 put(plate(2.2,.66,(g,w,h)=>{g.fillStyle='#120f0c';g.fillRect(0,0,w,h);g.textBaseline='middle';g.fillStyle='#d8b26a';g.font=`900 ${h*.62}px "Noto Serif JP",serif`;g.fillText('道場',h*.25,h*.54);const x=h*.25+g.measureText('道場').width+h*.3;g.fillStyle='#f4ede1';g.font=`700 ${h*.38}px "Zen Kaku Gothic New",sans-serif`;g.fillText('DOJO',x,h*.42);g.fillStyle='#bfae90';g.font=`500 ${h*.13}px "Zen Kaku Gothic New",sans-serif`;g.fillText('Kampfkunst · Yoga · Fitness',x,h*.74)},{emi:.8}),-2.41,3.0,8.3,Math.PI/2);
 // Wasserspender (Edelstahl, wandhängend, unterfahrbar)
 B(.4,.9,.3,M.chrome,-9.8,1.1,-.25,{col:true});B(.3,.03,.22,M.steel,-9.7,.85,-.25);
@@ -300,7 +294,7 @@ setInterval(()=>disp.userData.redraw(),30000);
 function way2(L,Rr){return plate(3.6,.72,(g,w,h)=>{g.fillStyle='#14110e';g.fillRect(0,0,w,h);g.strokeStyle='rgba(201,164,92,.6)';g.lineWidth=h*.02;g.strokeRect(h*.05,h*.05,w-h*.1,h-h*.1);g.fillStyle='rgba(201,164,92,.4)';g.fillRect(w/2-1,h*.15,2,h*.7);g.textBaseline='middle';
  const col_=(lines,x0)=>lines.forEach(([ar,k,n,d],i)=>{const yy=h*(.21+i*.2);g.fillStyle='#d8b26a';g.font=`700 ${h*.16}px "Zen Kaku Gothic New",sans-serif`;g.fillText(ar,x0,yy);g.font=`900 ${h*.15}px "Noto Serif JP",serif`;g.fillText(k,x0+h*.27,yy);g.fillStyle='#f6efe3';g.font=`700 ${h*.14}px "Zen Kaku Gothic New",sans-serif`;g.fillText(n,x0+h*.7,yy);g.fillStyle='#bfae90';g.font=`500 ${h*.075}px "Zen Kaku Gothic New",sans-serif`;g.fillText(d,x0+h*1.55,yy+h*.01)});
  col_(L,h*.15);col_(Rr,w/2+h*.15)},{emi:.85})}
-{const L=[['↖','大阪','Osaka','Judo · Matte'],['←','♿','WC/Dusche','barrierefrei'],['←','女','Damen','Umkleide · WC'],['←','救','Erste Hilfe','Sanitätsraum']],Rr=[['↗','虎','Tora','Boxen · Karate'],['→','風','Kaze','Yoga · Fitness'],['→','男','Herren','Umkleide · WC'],['↓','受付','Empfang','Automaten']];
+{const L=[['↖','大阪','Osaka','Judo · Matte'],['←','♿','WC/Dusche','barrierefrei'],['←','女','Damen','Umkleide · WC'],['←','救','Erste Hilfe','Sanitätsraum']],Rr=[['↗','虎','Tora','Boxen · Karate'],['→','風','Kaze','Yoga · Fitness'],['→','男','Herren','Umkleide · WC'],['↓','売','Automaten','Getränke · Snacks']];
  put(way2(L,Rr),0,2.85,6.82,0);put(way2(Rr.map(r=>[r[0].replace('→','←').replace('↗','↖'),...r.slice(1)]),L.map(r=>[r[0].replace('←','→').replace('↖','↗'),...r.slice(1)])),0,2.85,6.78,Math.PI);B(3.66,.78,.015,M.black,0,2.85,6.8,{cast:false});cable(-1.6,6.8,3.24);cable(1.6,6.8,3.24)}
 for(const z of[1.5,4.5,7.8])linear(0,z,4,3.8,true,M.led);
 // Automaten in Wandnische
@@ -365,7 +359,8 @@ const smoke=(x,y,z)=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,
  B(.4,1.6,.8,std({color:'#8a8d90',metalness:.4,roughness:.5}),-8.3,.8,4.4,{col:true});B(.1,.1,.02,std({color:'#000',emissive:'#4cff7a',emissiveIntensity:2}),-8.3,1.4,3.99,{cast:false});
  linear(-9,2.75,3.5,3.4,false,M.ledC);
  floor(-8,.5,-5,5,null,[1,1],{mat:std({map:tx(C.terr,3/1.2,4.5/1.2),roughness:.38})});
- bench(-7.65,2.9,3.6,.56,false,-1);bench(-6.3,4.65,2.4,.56,true,1);plant(-5.4,4.5,.8);
+ // U-förmige Sitzbank: West, Süd, Ost; Mitte 1,9 m frei (Rollstuhl, Kinderwagen)
+ bench(-7.72,2.86,3.1,.56,false,-1);bench(-6.5,4.72,1.88,.56,true,1);bench(-5.28,2.86,3.1,.56,false,1);
  linear(-6.5,2.75,3.6,3.4,false,M.led);
  put(plate(1.4,.45,(g,w,h)=>{g.fillStyle='#14110e';g.fillRect(0,0,w,h);g.textBaseline='middle';g.fillStyle='#d8b26a';g.font=`900 ${h*.55}px "Noto Serif JP",serif`;g.fillText('待',h*.2,h*.54);g.fillStyle='#f6efe3';g.font=`700 ${h*.3}px "Zen Kaku Gothic New",sans-serif`;g.fillText('Wartezone',h*.95,h*.42);g.fillStyle='#c4b499';g.font=`500 ${h*.15}px "Zen Kaku Gothic New",sans-serif`;g.fillText('Eltern · Begleitung',h*.95,h*.74)},{emi:.7}),-7.91,2.6,2.9,Math.PI/2);
  floor(-5,.5,-2.5,2.4,null,[1,1],{mat:std({map:tx(C.wtile,2,1.6),roughness:.4})},.006);
@@ -416,7 +411,7 @@ put(doorSign('♿','WC · Dusche','barrierefrei'),-2.41,2.85,3.6,Math.PI/2);
 // Notausgänge: jeder Trainingsraum (Osaka, Tora, Kaze) und das Lager haben einen eigenen Ausgang ins Freie
 emergencyExit(true,-9.84,-2.5,1);emergencyExit(true,-9.84,9.2,1);emergencyExit(false,-9.84,4.2,1);
 for(const[x,z]of[[-1.2,-1.4],[-9.3,-1.5],[1.1,-1.6],[-2.3,.0]])extinguisher(x,z,x<-2?0:Math.PI/2);
-extinguisher(-2.42,9.0,Math.PI/2);
+extinguisher(-2.42,6.85,Math.PI/2);
 for(const[x,z]of[[-7.5,-5.5],[-2.5,-5.5],[3,-5.5],[7.5,-5.5],[0,4.5],[-6.2,-.25],[-7.5,2.7]])smoke(x,6.42,z);
 // Rettungszeichen über dem Haupteingang und in der Lobby, Brandmelder, Fluchtplan
 put(plate(.6,.24,(q,w,h)=>{q.fillStyle='#0a8f4a';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.font=`700 ${h*.42}px "Zen Kaku Gothic New",sans-serif`;q.textAlign='center';q.textBaseline='middle';q.fillText('AUSGANG ↓',w/2,h*.55)},{emi:1.6,ppm:700}),0,2.6,9.9,Math.PI);

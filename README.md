@@ -54,8 +54,8 @@ Für automatisches Deployment über die Git-Integration im Cloudflare-Dashboard 
 | Tora | 90 m² | Boxen, Karate, Kickboxen, Sandsäcke | 20 |
 | Osaka + Tora | 180 m² | Trennwand offen: Lehrgänge, Prüfungen, große Gruppen | ca. 34 |
 | Kaze | 51 m² | neutraler Raum mit hellem Holzboden und 7,6 m Spiegelwand: Yoga, Fitness, Kurse | 15 |
-| Genkan | 49 m² | Lobby, Empfang, Automaten, Display (im Nordteil 4 m breit zugunsten von Kaze) | ca. 12 Sitzplätze |
-| Wartezone | 13,5 m² | Eltern und Begleitpersonen, sichtgeschützt | – |
+| Genkan | 49 m² | Lobby, Automaten, Display, Wandbank am Eingang statt Theke (im Nordteil 4 m breit zugunsten von Kaze) | ca. 14 Sitzplätze |
+| Wartezone | 13,5 m² | Eltern und Begleitpersonen, sichtgeschützt, U-förmige Sitzbank | ca. 12 Sitzplätze |
 | Damen / Herren | je 37,5 m² | 48 PIN-Spinde, 6 Duschen, 2 WC (Herren + 2 Urinale) | – |
 | Bad ♿, Erste Hilfe | 6,5 + 4,8 m² | barrierefrei, unisex | – |
 | Flur, Lager | 11 + 9 m² | Zugang Osaka, Material | – |
@@ -66,7 +66,7 @@ Bei Vollbelegung trainieren gleichzeitig bis zu 49 Personen (14 + 20 + 15) plus 
 
 ### Barrierefreiheit (Orientierung an DIN 18040-1)
 
-Stufenlos, automatische Schiebetüren mit 1,20 m Breite, Bewegungsflächen ≥ 1,50 m, barrierefreies Bad mit WC und bodengleicher Dusche, breite Dusche mit Klappsitz in jeder Umkleide, unterfahrbare Theke und Waschtische, gekennzeichnete rollstuhlgerechte Spinde in der untersten Reihe, taktiles Bodenleitsystem vom Eingang zu allen Türen.
+Stufenlos, automatische Schiebetüren mit 1,20 m Breite, Bewegungsflächen ≥ 1,50 m, barrierefreies Bad mit WC und bodengleicher Dusche, breite Dusche mit Klappsitz in jeder Umkleide, unterfahrbare Waschtische, gekennzeichnete rollstuhlgerechte Spinde in der untersten Reihe, taktiles Bodenleitsystem vom Eingang zu allen Türen.
 
 ### Brandschutz und Rettungswege
 
